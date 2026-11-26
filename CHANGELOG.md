@@ -1,3 +1,11 @@
+<a name="1.4.2-rc0"></a>
+## 1.4.2-rc0 (unreleased)
+
+  ### Fixes:
+  * The container image is based on `nginx/nginx-unprivileged`, because `nginxinc/nginx-unprivileged` is no longer maintained.
+  * The container image upgrades its Alpine packages at build time, which fixes known vulnerabilities in libexpat and zlib.
+
+
 <a name="1.4.1"></a>
 ## 1.4.1 (2026-04-08)
 
