@@ -28,7 +28,7 @@ RUN yarn build-with-prefix
 
 ### STAGE 2: Setup ###
 
-FROM nginxinc/nginx-unprivileged:alpine AS prod
+FROM nginx/nginx-unprivileged:alpine AS prod
 ENV URL_PATH=/selfservice
 ENV SERVER_PORT=8000
 
