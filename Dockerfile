@@ -28,7 +28,7 @@ RUN yarn build-with-prefix
 
 ### STAGE 2: Setup ###
 
-FROM nginxinc/nginx-unprivileged:alpine AS prod
+FROM nginx/nginx-unprivileged:alpine AS prod
 ENV URL_PATH=/selfservice
 ENV SERVER_PORT=8000
 
@@ -39,8 +39,10 @@ HEALTHCHECK --interval=10s --timeout=5s --retries=3 --start-period=30s \
 ## The official nginx entrypoint will render:
 ## /etc/nginx/templates/default.conf.template -> /etc/nginx/conf.d/default.conf
 COPY --chown=nginx:nginx nginx/default.conf.template /etc/nginx/templates/default.conf.template
-## Remove default nginx website
 USER root
+## Pull in Alpine package fixes released after the base image was built
+RUN apk upgrade --no-cache
+## Remove default nginx website
 RUN rm -rf /usr/share/nginx/html/*
 
 ## Add build artifacts
