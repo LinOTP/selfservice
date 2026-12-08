@@ -1,5 +1,5 @@
-<a name="1.4.2-rc0"></a>
-## 1.4.2-rc0 (unreleased)
+<a name="1.4.2"></a>
+## 1.4.2 (2026-12-08)
 
   ### Fixes:
   * The container image is based on `nginx/nginx-unprivileged`, because `nginxinc/nginx-unprivileged` is no longer maintained.
